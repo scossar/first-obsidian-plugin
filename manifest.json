@@ -2,7 +2,7 @@
 	"id": "hermes-interface-one",
 	"name": "Hermes Interface One",
 	"version": "1.0.0",
-	"minAppVersion": "1.0.0",
+	"minAppVersion": "1.10.0",
 	"description": "Working towards an Obsidian Hermes interface",
 	"author": "scossar",
 	"authorUrl": "https://zalgorithm.com",

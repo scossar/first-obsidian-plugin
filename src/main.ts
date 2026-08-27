@@ -1,11 +1,35 @@
-import { Plugin } from 'obsidian';
+import { Notice, Plugin, requestUrl } from 'obsidian';
 
-export default class HermesInterface extends Plugin {
+export default class SendSelectionPlugin extends Plugin {
 	async onload() {
-		console.log('loading plugin');
-	}
+		this.addCommand({
+			id: 'send-selection-to-vps',
+			name: 'Send selection to VPS',
+			editorCallback: async (editor) => {
+				const selection = editor.getSelection();
+				if (!selection) {
+					new Notice('Nothing selected');
+					return;
+				}
 
-	onunload() {
-		console.log('unloading plugin');
+				try {
+					const res = await requestUrl({
+						url: 'http://hermes.tail49ccce.ts.net:8080',
+						method: 'POST',
+						contentType: 'text/plain',
+						body: selection,
+						throw: false,
+					});
+
+					new Notice(
+						res.status < 300
+							? `Sent (${res.status})`
+							: `Server said ${res.status}`,
+					);
+				} catch (e) {
+					new Notice(`Request failed: ${e.message}`);
+				}
+			},
+		});
 	}
 }
