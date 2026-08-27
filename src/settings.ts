@@ -1,18 +1,18 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
-import MyPlugin from './main';
+import HermesInterface from './main';
 
-export interface MyPluginSettings {
+export interface HermesInterfaceSettings {
 	mySetting: string;
 }
 
-export const DEFAULT_SETTINGS: MyPluginSettings = {
+export const DEFAULT_SETTINGS: HermesInterfaceSettings = {
 	mySetting: 'default',
 };
 
-export class SampleSettingTab extends PluginSettingTab {
-	plugin: MyPlugin;
+export class HermesInterfaceSettingsTab extends PluginSettingTab {
+	plugin: HermesInterface;
 
-	constructor(app: App, plugin: MyPlugin) {
+	constructor(app: App, plugin: HermesInterface) {
 		super(app, plugin);
 		this.plugin = plugin;
 	}

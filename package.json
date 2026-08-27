@@ -23,5 +23,9 @@
 		"obsidian": "latest",
 		"typescript": "^5.8.3",
 		"typescript-eslint": "^8.59.1"
+	},
+	"allowScripts": {
+		"eslint@9.39.4": true,
+		"esbuild@0.25.5": true
 	}
 }
